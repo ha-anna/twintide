@@ -4,6 +4,7 @@ const postSchema = new mongoose.Schema({
     source: { type: String, enum: ['velog', 'devto'], required: true },
     title: { type: String, required: true },
     author: String,
+    rawTags: [String],
     tags: [String],
     url: { type: String, required: true },
     week: { type: String, required: true }, // "2026-W50"

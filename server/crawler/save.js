@@ -1,11 +1,7 @@
 import Post from '../models/Post.js';
 import { getWeek } from '../utils/week.js';
 import { logger } from '../utils/logger.js';
-
-function cleanTags(tags) {
-    const cleaned = tags.map((t) => t.trim().toLowerCase()).filter(Boolean);
-    return [...new Set(cleaned)];
-}
+import { normalizeTags } from '../utils/tags.js';
 
 export async function savePosts(posts, source) {
     const week = getWeek();
@@ -19,7 +15,8 @@ export async function savePosts(posts, source) {
                     source,
                     title: post.title,
                     author: post.author,
-                    tags: cleanTags(post.tags),
+                    rawTags: post.tags,
+                    tags: normalizeTags(post.tags),
                     url: post.url,
                     week,
                 },

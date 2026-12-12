@@ -1,6 +1,6 @@
 import express from 'express';
 import morgan from 'morgan';
-import { logger } from './utils/logger.js'
+import { logger } from './utils/logger.js';
 import { connectDB } from './db.js';
 import statsRouter from './routes/stats.js';
 import postsRouter from './routes/posts.js';

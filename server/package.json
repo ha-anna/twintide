@@ -6,7 +6,8 @@
     "scripts": {
         "dev": "node --watch --env-file=.env index.js",
         "start": "node index.js",
-        "crawl": "node --env-file=.env crawler/index.js"
+        "crawl": "node --env-file=.env crawler/index.js",
+        "renormalize": "node --env-file=.env scripts/renormalize.js"
     },
     "keywords": [],
     "author": "",
