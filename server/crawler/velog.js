@@ -1,9 +1,8 @@
 import puppeteer from 'puppeteer';
+import { MAX_POSTS, USER_AGENT } from './config.js';
 
 const BASE_URL = 'https://velog.io';
 const TRENDING_URL = BASE_URL + '/trending/week';
-const MAX_POSTS = 10;
-const USER_AGENT = 'twintide-student-project (CSE4177, Sogang University)';
 
 
 function sleep(ms) {
