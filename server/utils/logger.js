@@ -6,7 +6,7 @@ const LEVEL_LABELS = {
 
 function log(level, ...messages) {
     const time = new Date().toISOString();
-    const output = level === 'error' ? logger.error : logger.info;
+    const output = level === 'error' ? console.error : console.log;
     output(`[${time}] ${LEVEL_LABELS[level]}`, ...messages);
 }
 
