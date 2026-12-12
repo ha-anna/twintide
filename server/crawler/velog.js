@@ -1,4 +1,5 @@
 import puppeteer from 'puppeteer';
+import { logger } from '../utils/logger.js'
 import { MAX_POSTS, CRAWL_DELAY_MS, USER_AGENT } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
@@ -52,12 +53,18 @@ async function getPostInfo(page, url) {
 }
 
 export async function crawlVelog() {
-    const browser = await puppeteer.launch({ headless: true });
+    const browser = await puppeteer.launch({
+        headless: true,
+        args: process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : [],
+    });
     const page = await browser.newPage();
     await page.setUserAgent({ userAgent: USER_AGENT });
 
     const posts = [];
     try {
+        const links = await getPostLinks(page);
+        logger.info(`velog: found ${links.length} post links`);
+
         const postLinks = links.slice(0, MAX_POSTS);
         for (const [index, url] of postLinks.entries()) {
             const post = await getPostInfo(page, url);
