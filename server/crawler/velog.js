@@ -58,10 +58,12 @@ export async function crawlVelog() {
 
     const posts = [];
     try {
-        const links = await getPostLinks(page);
-        for (const url of links.slice(0, MAX_POSTS)) {
-            posts.push(await getPostInfo(page, url));
-            sleep(CRAWL_DELAY_MS);
+        const postLinks = links.slice(0, MAX_POSTS);
+        for (const [index, url] of postLinks.entries()) {
+            const post = await getPostInfo(page, url);
+            post.rank = index + 1;
+            posts.push(post);
+            await sleep(CRAWL_DELAY_MS);
         }
     } finally {
         await browser.close();

@@ -14,7 +14,7 @@ router.get('/', async (req, res) => {
     if (req.query.source) filter.source = req.query.source;
 
     const posts = await Post.find(filter)
-        .sort({ collectedAt: 1 })
+        .sort({ rank: 1 })
         .limit(limit)
         .select('source title author tags url');
 

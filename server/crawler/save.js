@@ -23,6 +23,7 @@ export async function savePosts(posts, source) {
                     url: post.url,
                     week,
                 },
+                $min: { rank: post.rank },
             },
             { upsert: true }
         );

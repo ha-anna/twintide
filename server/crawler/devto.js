@@ -12,10 +12,11 @@ export async function crawlDevto() {
 
     const articles = await res.json();
 
-    return articles.map((a) => ({
+    return articles.map((a, index) => ({
         title: a.title,
         author: a.user.username,
         tags: a.tag_list,
         url: a.url,
+        rank: index + 1,
     }));
 }
