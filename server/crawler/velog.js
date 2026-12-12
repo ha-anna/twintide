@@ -70,6 +70,7 @@ export async function crawlVelog() {
             const post = await getPostInfo(page, url);
             post.rank = index + 1;
             posts.push(post);
+            logger.info(`velog: ${index + 1}/${postLinks.length} ${post.tags.length} tags`);
             await sleep(CRAWL_DELAY_MS);
         }
     } finally {

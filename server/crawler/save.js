@@ -6,6 +6,7 @@ import { normalizeTags } from '../utils/tags.js';
 export async function savePosts(posts, source) {
     const week = getWeek();
     let saved = 0;
+    logger.info(`${source}: saving ${posts.length} posts for ${week}`);
 
     for (const post of posts) {
         const result = await Post.updateOne(
