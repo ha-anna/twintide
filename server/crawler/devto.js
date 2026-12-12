@@ -1,4 +1,4 @@
-import { MAX_POSTS, USER_AGENT } from './config.js';
+import { MAX_POSTS, USER_AGENT } from '../config.js';
 
 const API_URL = 'https://dev.to/api/articles';
 

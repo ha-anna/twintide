@@ -1,5 +1,5 @@
 import puppeteer from 'puppeteer';
-import { MAX_POSTS, USER_AGENT } from './config.js';
+import { MAX_POSTS, CRAWL_DELAY_MS, USER_AGENT } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
 const TRENDING_URL = BASE_URL + '/trending/week';
@@ -62,7 +62,7 @@ export async function crawlVelog() {
         const links = await getPostLinks(page);
         for (const url of links.slice(0, MAX_POSTS)) {
             posts.push(await getPostInfo(page, url));
-            await sleep(2000);
+            sleep(CRAWL_DELAY_MS)
         }
     } finally {
         await browser.close();
