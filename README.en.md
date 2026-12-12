@@ -52,7 +52,8 @@ twintide/
 └── server/
     ├── crawler/     # velog crawler, dev.to API collector
     ├── models/      # Mongoose models
-    └── routes/      # Express API
+    ├── routes/      # Express API
+    └── utils/       # util scripts
 ```
 
 ## Docs

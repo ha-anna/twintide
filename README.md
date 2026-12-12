@@ -50,9 +50,10 @@ twintide/
 │   └── workflows/   # 수집 예약 실행 (GitHub Actions)
 ├── client/          # React 프론트엔드
 └── server/
-    ├── crawler/     # velog 크롤러, dev.to API 수집기
-    ├── models/      # Mongoose 모델
-    └── routes/      # Express API
+    ├── crawler/     # velog crawler, dev.to API collector
+    ├── models/      # Mongoose models
+    ├── routes/      # Express API
+    └── utils/       # util scripts
 ```
 
 ## 문서
