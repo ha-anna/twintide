@@ -1,5 +1,5 @@
 import puppeteer from 'puppeteer';
-import { logger } from '../utils/logger.js'
+import { logger } from '../utils/logger.js';
 import { MAX_POSTS, CRAWL_DELAY_MS, USER_AGENT } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
