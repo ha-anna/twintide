@@ -15,10 +15,10 @@
 
 ## 데이터 수집 방식
 
-| 출처 | 방식 | 비고 |
-|---|---|---|
-| velog | Puppeteer로 트렌딩 목록 수집, 게시글 페이지 파싱 | robots.txt상 제한 없음. 요청 사이에 간격을 둠 |
-| dev.to | 공식 Forem API (`/api/articles`) | 공개 API 사용 |
+| 출처   | 방식                                             | 비고                                          |
+| ------ | ------------------------------------------------ | --------------------------------------------- |
+| velog  | Puppeteer로 트렌딩 목록 수집, 게시글 페이지 파싱 | robots.txt상 제한 없음. 요청 사이에 간격을 둠 |
+| dev.to | 공식 Forem API (`/api/articles`)                 | 공개 API 사용                                 |
 
 - 제목, 작성자, 작성일, 태그, 원문 링크만 저장합니다. **본문은 저장하지 않습니다.**
 - 모든 게시글은 원문으로 연결됩니다.
@@ -34,13 +34,13 @@
 
 ## 기술 스택
 
-| 구분 | 기술 |
-|---|---|
-| Frontend | React (Vite) |
-| Backend | Node.js, Express (React 빌드 파일도 함께 제공) |
-| Database | MongoDB Atlas, Mongoose |
-| 수집 | Puppeteer (velog), fetch (dev.to API), GitHub Actions (예약 실행) |
-| 배포 | Render (Web Service 1개) |
+| 구분     | 기술                                                              |
+| -------- | ----------------------------------------------------------------- |
+| Frontend | React (Vite)                                                      |
+| Backend  | Node.js, Express (React 빌드 파일도 함께 제공)                    |
+| Database | MongoDB Atlas, Mongoose                                           |
+| 수집     | Puppeteer (velog), fetch (dev.to API), GitHub Actions (예약 실행) |
+| 배포     | Render (Web Service 1개)                                          |
 
 ## 폴더 구조 (예정)
 
@@ -58,8 +58,8 @@ twintide/
 
 ## 문서
 
-| 문서 | 내용 |
-|---|---|
+| 문서                                   | 내용                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------- |
 | [디자인 가이드](docs/design/README.md) | 컬러, 서체, 로고, 아이콘 ([디자인 과정](docs/design/design-process.ko.md)) |
 
 ## 실행 방법

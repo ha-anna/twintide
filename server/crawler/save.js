@@ -25,8 +25,8 @@ export async function savePosts(posts, source) {
             },
             { upsert: true }
         );
-        if (result.upsertedCount) saved++; // add it if it's not there for this week, 
-                                            // otherwise leave it alone.
+        if (result.upsertedCount) saved++; // add it if it's not there for this week,
+        // otherwise leave it alone.
     }
 
     console.log(`${source}: ${saved} new, ${posts.length - saved} already saved`);

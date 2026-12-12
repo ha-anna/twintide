@@ -15,10 +15,10 @@ A web service that compares what Korean developers (velog) and global developers
 
 ## Data collection
 
-| Source | Method | Notes |
-|---|---|---|
-| velog | Trending list and post pages collected with Puppeteer | No restrictions in robots.txt. Requests are spaced out |
-| dev.to | Official Forem API (`/api/articles`) | Public API |
+| Source | Method                                                | Notes                                                  |
+| ------ | ----------------------------------------------------- | ------------------------------------------------------ |
+| velog  | Trending list and post pages collected with Puppeteer | No restrictions in robots.txt. Requests are spaced out |
+| dev.to | Official Forem API (`/api/articles`)                  | Public API                                             |
 
 - Only the title, author, date, tags and original link are stored. **Post bodies are not stored.**
 - Every post links back to the original.
@@ -34,13 +34,13 @@ A web service that compares what Korean developers (velog) and global developers
 
 ## Tech stack
 
-| Area | Technology |
-|---|---|
-| Frontend | React (Vite) |
-| Backend | Node.js, Express (also serves the React build) |
-| Database | MongoDB Atlas, Mongoose |
+| Area       | Technology                                                        |
+| ---------- | ----------------------------------------------------------------- |
+| Frontend   | React (Vite)                                                      |
+| Backend    | Node.js, Express (also serves the React build)                    |
+| Database   | MongoDB Atlas, Mongoose                                           |
 | Collection | Puppeteer (velog), fetch (dev.to API), GitHub Actions (scheduled) |
-| Deployment | Render (one Web Service) |
+| Deployment | Render (one Web Service)                                          |
 
 ## Folder structure (planned)
 
@@ -58,8 +58,8 @@ twintide/
 
 ## Docs
 
-| Document | Contents |
-|---|---|
+| Document                              | Contents                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
 | [Design guide](docs/design/README.md) | Colors, typography, logo, icons ([design process](docs/design/design-process.eng.md)) |
 
 ## Getting started

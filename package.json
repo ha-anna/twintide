@@ -1,0 +1,29 @@
+{
+    "name": "twintide",
+    "version": "1.0.0",
+    "description": "**한국어** | [English](README.en.md)",
+    "main": "index.js",
+    "directories": {
+        "doc": "docs"
+    },
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ha-anna/twintide.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/ha-anna/twintide/issues"
+    },
+    "homepage": "https://github.com/ha-anna/twintide#readme",
+    "devDependencies": {
+        "prettier": "^3.10.2"
+    }
+}
