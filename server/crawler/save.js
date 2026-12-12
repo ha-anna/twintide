@@ -1,5 +1,6 @@
 import Post from '../models/Post.js';
 import { getWeek } from '../utils/week.js';
+import { logger } from '../utils/logger.js';
 
 function cleanTags(tags) {
     const cleaned = tags.map((t) => t.trim().toLowerCase()).filter(Boolean);
@@ -29,5 +30,5 @@ export async function savePosts(posts, source) {
         // otherwise leave it alone.
     }
 
-    console.log(`${source}: ${saved} new, ${posts.length - saved} already saved`);
+    logger.info(`${source}: ${saved} new, ${posts.length - saved} already saved`);
 }

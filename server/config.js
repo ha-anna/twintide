@@ -9,3 +9,6 @@ export const USER_AGENT = 'twintide-student-project (CSE4177, Sogang University)
 // api
 export const TOP_TAGS_LIMIT = 20;
 export const DEFAULT_POSTS_LIMIT = 5;
+
+// logging
+export const REQUEST_LOG_FORMAT = process.env.NODE_ENV === 'production' ? 'combined' : 'dev';
