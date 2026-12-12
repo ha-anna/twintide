@@ -55,6 +55,12 @@ twintide/
     └── routes/      # Express API
 ```
 
+## Docs
+
+| Document | Contents |
+|---|---|
+| [Design guide](docs/design/README.md) | Colors, typography, logo, icons ([design process](docs/design/design-process.eng.md)) |
+
 ## Getting started
 
 Coming soon.

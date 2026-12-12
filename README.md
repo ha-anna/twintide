@@ -55,6 +55,12 @@ twintide/
     └── routes/      # Express API
 ```
 
+## 문서
+
+| 문서 | 내용 |
+|---|---|
+| [디자인 가이드](docs/design/README.md) | 컬러, 서체, 로고, 아이콘 ([디자인 과정](docs/design/design-process.ko.md)) |
+
 ## 실행 방법
 
 추후 작성 예정입니다.
