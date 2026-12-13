@@ -1,0 +1,47 @@
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.header__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.header__logo {
+    width: 44px;
+    height: 44px;
+}
+
+.header__name {
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.8px;
+}
+
+.header__nav {
+    display: flex;
+    gap: 4px;
+    background: #fff;
+    border: var(--border);
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.nav-link.active {
+    background: var(--ink);
+    color: var(--cream);
+}

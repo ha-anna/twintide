@@ -1,0 +1,27 @@
+import { Link, NavLink } from 'react-router-dom';
+import { NAV_ITEMS } from '../config.js';
+import './Header.css';
+
+export default function Header() {
+    return (
+        <header className="header">
+            <Link to="/" className="header__brand">
+                <img src="/logo.svg" alt="" className="header__logo" />
+                <span className="header_name">twintide</span>
+            </Link>
+
+            <nav className="header__nav">
+                {NAV_ITEMS.map((item) => (
+                    <NavLink
+                        key={item.to}
+                        to={item.to}
+                        end={item.to === '/'}
+                        className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                    >
+                        {item.label}
+                    </NavLink>
+                ))}
+            </nav>
+        </header>
+    );
+}
