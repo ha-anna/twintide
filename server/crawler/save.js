@@ -2,6 +2,14 @@ import Post from '../models/Post.js';
 import { getWeek } from '../utils/week.js';
 import { logger } from '../utils/logger.js';
 import { normalizeTags } from '../utils/tags.js';
+import { LOG_EACH_POST } from '../config.js';
+
+// "리액트, react" → "react" (only shows an arrow when something changed)
+function describeTags(rawTags, tags) {
+    const before = rawTags.join(', ');
+    const after = tags.join(', ');
+    return before === after ? after : `${before} → ${after}`;
+}
 
 export async function savePosts(posts, source) {
     const week = getWeek();
@@ -9,6 +17,8 @@ export async function savePosts(posts, source) {
     logger.info(`${source}: saving ${posts.length} posts for ${week}`);
 
     for (const post of posts) {
+        const tags = normalizeTags(post.tags);
+
         const result = await Post.updateOne(
             { url: post.url, week },
             {
@@ -17,7 +27,7 @@ export async function savePosts(posts, source) {
                     title: post.title,
                     author: post.author,
                     rawTags: post.tags,
-                    tags: normalizeTags(post.tags),
+                    tags,
                     url: post.url,
                     week,
                 },
@@ -26,8 +36,16 @@ export async function savePosts(posts, source) {
             },
             { upsert: true }
         );
-        if (result.upsertedCount) saved++; // add it if it's not there for this week,
-        // otherwise leave it alone.
+
+        const isNew = Boolean(result.upsertedCount);
+        if (isNew) saved++;
+
+        if (LOG_EACH_POST) {
+            const status = isNew ? 'new ' : 'seen';
+            logger.info(
+                `${source} #${post.rank} [${status}] ${post.title} | ${describeTags(post.tags, tags)}`
+            );
+        }
     }
 
     logger.info(`${source}: ${saved} new, ${posts.length - saved} already saved`);

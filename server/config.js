@@ -14,6 +14,7 @@ export const DEFAULT_POSTS_LIMIT = 5;
 
 // logging
 export const REQUEST_LOG_FORMAT = process.env.NODE_ENV === 'production' ? 'combined' : 'dev';
+export const LOG_EACH_POST = true;
 
 // date ranges
 export const RANGE_DAYS = [1, 3, 5, 7];
