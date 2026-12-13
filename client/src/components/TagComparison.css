@@ -1,16 +1,3 @@
-.card {
-    background: #fff;
-    border: var(--border);
-    border-radius: var(--radius);
-    padding: 26px;
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 6px 0 0;
-}
-
 .tag-comparison__header {
     display: flex;
     flex-wrap: wrap;
@@ -20,12 +7,12 @@
     margin-bottom: 22px;
 }
 
-.sort-buttons {
+.tag-comparison__sort {
     display: flex;
     gap: 6px;
 }
 
-.sort-buttons button {
+.tag-comparison__sort-button {
     border: var(--border);
     background: #fff;
     border-radius: 999px;
@@ -34,12 +21,12 @@
     font-size: 13px;
 }
 
-.sort-buttons button.active {
+.tag-comparison__sort-button.is-active {
     background: var(--ink);
     color: var(--cream);
 }
 
-.tag-row {
+.tag-comparison__row {
     display: grid;
     grid-template-columns: 1fr 128px 1fr;
     align-items: center;
@@ -47,27 +34,26 @@
     margin-bottom: 8px;
 }
 
-.tag-row--labels {
+.tag-comparison__row--labels {
     font-size: 12px;
     font-weight: 700;
 }
 
-.tag-row--labels span:first-child {
+.tag-comparison__row--labels span:first-child {
     text-align: right;
 }
 
-.bar-side {
+.tag-comparison__side {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.bar-side--velog {
-    flex-direction: row;
+.tag-comparison__side--velog {
     justify-content: flex-end;
 }
 
-.track {
+.tag-comparison__track {
     flex: 0 1 78%;
     height: 22px;
     background: var(--track);
@@ -76,39 +62,31 @@
     overflow: hidden;
 }
 
-.bar-side--velog .track {
+.tag-comparison__side--velog .tag-comparison__track {
     justify-content: flex-end;
 }
 
-.bar {
+.tag-comparison__bar {
     height: 100%;
     border-radius: 999px;
 }
 
-.bar--velog {
+.tag-comparison__bar--velog {
     background: var(--cobalt);
 }
 
-.bar--devto {
+.tag-comparison__bar--devto {
     background: var(--bonbon-deep);
 }
 
-.tag-name {
+.tag-comparison__tag {
     text-align: center;
     font-weight: 800;
     font-size: 15px;
 }
 
-.value {
+.tag-comparison__value {
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-}
-
-.velog-text {
-    color: var(--cobalt-ink);
-}
-
-.devto-text {
-    color: var(--bonbon-ink);
 }

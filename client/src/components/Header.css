@@ -34,14 +34,14 @@
     padding: 4px;
 }
 
-.nav-link {
+.header__link {
     padding: 8px 16px;
     border-radius: 999px;
     text-decoration: none;
     font-weight: 700;
 }
 
-.nav-link.active {
+.header__link.is-active {
     background: var(--ink);
     color: var(--cream);
 }

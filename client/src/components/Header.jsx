@@ -16,7 +16,9 @@ export default function Header() {
                         key={item.to}
                         to={item.to}
                         end={item.to === '/'}
-                        className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                        className={({ isActive }) =>
+                            isActive ? 'header__link is-active' : 'header__link'
+                        }
                     >
                         {item.label}
                     </NavLink>
