@@ -7,7 +7,7 @@ export default function Header() {
         <header className="header">
             <Link to="/" className="header__brand">
                 <img src="/logo.svg" alt="" className="header__logo" />
-                <span className="header_name">twintide</span>
+                <span className="header__name">twintide</span>
             </Link>
 
             <nav className="header__nav">
