@@ -15,3 +15,4 @@ export function fetchStats(week) {
 
 export function fetchPosts(source, limit) {
     return get(`/posts?source=${source}&limit=${limit}`);
+}
