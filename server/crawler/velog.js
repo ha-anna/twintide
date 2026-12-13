@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer';
 import { logger } from '../utils/logger.js';
-import { MAX_POSTS, SCROLL_DELAY_MS, MAX_SCROLLS, USER_AGENT } from '../config.js';
+import { MAX_POSTS, SCROLL_DELAY_MS, MAX_SCROLLS, USER_AGENT, CRAWL_DELAY_MS } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
 const TRENDING_URL = BASE_URL + '/trending/week';
