@@ -20,3 +20,7 @@ export const LOG_EACH_POST = true;
 export const RANGE_DAYS = [1, 3, 5, 7];
 export const DEFAULT_RANGE_DAYS = 7;
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+// tag report
+export const TAG_REPORT_DAYS = 30;
+export const TAG_REPORT_MIN_COUNT = 2;
