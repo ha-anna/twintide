@@ -26,7 +26,7 @@ jobs:
 
             - run: npm ci
 
-            - run: npx puppeteer browserd install chrome
+            - run: npx puppeteer browsers install chrome
 
             - run: node crawler/index.js
               env:
