@@ -1,5 +1,15 @@
 import Post from '../models/Post.js';
-import { SOURCES, RANGE_DAYS, DEFAULT_RANGE_DAYS, MS_PER_DAY, IGNORED_TAGS } from '../config.js';
+import {
+    SOURCES,
+    RANGE_DAYS,
+    DEFAULT_RANGE_DAYS,
+    MS_PER_DAY,
+    IGNORED_TAGS,
+    IGNORED_TAG_PATTERN,
+} from '../config.js';
+
+// tag names and patterns left out of every count
+const SKIPPED_TAGS = [...IGNORED_TAGS, IGNORED_TAG_PATTERN];
 
 // share of posts as a percentage, rounded to one decimal (12.5)
 function toPercent(count, total) {
@@ -30,14 +40,14 @@ export async function getTagStats(days) {
         // how many posts each site has in the range (only posts with at least one counted tag)
         Post.aggregate([
             ...uniquePostsSince(cutoff),
-            { $match: { tags: { $elemMatch: { $nin: IGNORED_TAGS } } } },
+            { $match: { tags: { $elemMatch: { $nin: SKIPPED_TAGS } } } },
             { $group: { _id: '$source', count: { $sum: 1 } } },
         ]),
         // count each tag per site
         Post.aggregate([
             ...uniquePostsSince(cutoff),
             { $unwind: '$tags' },
-            { $match: { tags: { $nin: IGNORED_TAGS } } },
+            { $match: { tags: { $nin: SKIPPED_TAGS } } },
             { $group: { _id: { tag: '$tags', source: '$source' }, count: { $sum: 1 } } },
         ]),
     ]);

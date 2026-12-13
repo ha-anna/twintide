@@ -26,6 +26,8 @@ export const TAG_REPORT_MIN_COUNT = 2;
 
 // dev.to tags that mark a post type, not a topic
 export const IGNORED_TAGS = ['discuss', 'showdev', 'watercooler', 'devchallenge'];
+// contest tags like sentrychallenge, presagechallenge (any tag ending in "challenge")
+export const IGNORED_TAG_PATTERN = /challenge$/;
 
 // overview sections
 export const TOP_POSTS_LIMIT = 4;
