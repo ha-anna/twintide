@@ -1,30 +1,46 @@
 import express from 'express';
 import Post from '../models/Post.js';
-import { getWeek } from '../utils/week.js';
-import { SOURCES, TOP_TAGS_LIMIT } from '../config.js';
+import { SOURCES, TOP_TAGS_LIMIT, RANGE_DAYS, DEFAULT_RANGE_DAYS, MS_PER_DAY } from '../config.js';
 
 const router = express.Router();
 
 // share of posts as a percentage, rounded to one decimal (12.5)
 function toPercent(count, total) {
     if (total === 0) return 0;
-    const percent = (count / total) * 100;
-    return Number(percent.toFixed(1));
+    return Number(((count / total) * 100).toFixed(1));
 }
 
-// GET /api/stats?week=2026-W50
-router.get('/', async (req, res) => {
-    const week = req.query.week || getWeek();
+// ?days=3 → 3, anything not allowed → the default
+function parseDays(value) {
+    const days = Number(value);
+    return RANGE_DAYS.includes(days) ? days : DEFAULT_RANGE_DAYS;
+}
 
-    // how many posts each site has this week
+// posts seen in the range, one entry per url
+function uniquePostsSince(cutoff) {
+    return [
+        { $match: { lastSeenAt: { $gte: cutoff } } },
+        { $group: { _id: '$url', source: { $first: '$source' }, tags: { $first: '$tags' } } },
+    ];
+}
+
+// GET /api/stats?days=7
+router.get('/', async (req, res) => {
+    const days = parseDays(req.query.days);
+    const cutoff = new Date(Date.now() - days * MS_PER_DAY);
+
+    // how many posts each site has in the range
     const totals = {};
-    for (const source of SOURCES) {
-        totals[source] = await Post.countDocuments({ week, source });
-    }
+    for (const source of SOURCES) totals[source] = 0;
+    const totalCounts = await Post.aggregate([
+        ...uniquePostsSince(cutoff),
+        { $group: { _id: '$source', count: { $sum: 1 } } },
+    ]);
+    for (const { _id, count } of totalCounts) totals[_id] = count;
 
     // count each tag per site
     const counts = await Post.aggregate([
-        { $match: { week } },
+        ...uniquePostsSince(cutoff),
         { $unwind: '$tags' },
         { $group: { _id: { tag: '$tags', source: '$source' }, count: { $sum: 1 } } },
     ]);
@@ -46,7 +62,7 @@ router.get('/', async (req, res) => {
         .sort((a, b) => total(b) - total(a))
         .slice(0, TOP_TAGS_LIMIT);
 
-    res.json({ week, totals, tags: topTags });
+    res.json({ days, totals, tags: topTags });
 });
 
 export default router;

@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer';
 import { logger } from '../utils/logger.js';
-import { MAX_POSTS, CRAWL_DELAY_MS, USER_AGENT } from '../config.js';
+import { MAX_POSTS, SCROLL_DELAY_MS, MAX_SCROLLS } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
 const TRENDING_URL = BASE_URL + '/trending/week';
@@ -31,8 +31,16 @@ function findPostLinks() {
 
 async function getPostLinks(page) {
     await page.goto(TRENDING_URL, { waitUntil: 'networkidle2' });
-    const links = await page.evaluate(findPostLinks);
-    return [...new Set(links)];
+
+    let links = [];
+    for (let i = 0; i < MAX_SCROLLS; i++) {
+        links = [...new Set(await page.evaluate(findPostLinks))];
+        if (links.length >= MAX_POSTS) break;
+
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await sleep(SCROLL_DELAY_MS);
+    }
+    return links;
 }
 
 async function getPostInfo(page, url) {

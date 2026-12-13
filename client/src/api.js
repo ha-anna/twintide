@@ -8,9 +8,8 @@ async function get(path) {
     return res.json();
 }
 
-export function fetchStats(week) {
-    const query = week ? `?week=${week}` : '';
-    return get(`/stats${query}`);
+export function fetchStats(days) {
+    return get(`/stats?days=${days}`);
 }
 
 export function fetchPosts(source, limit) {

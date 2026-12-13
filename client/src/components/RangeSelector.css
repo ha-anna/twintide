@@ -1,0 +1,21 @@
+.range-selector {
+    display: flex;
+    gap: 4px;
+    background: #fff;
+    border: var(--border);
+    border-radius: 999px;
+    padding: 4px;
+}
+
+.range-selector__button {
+    border: 0;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.range-selector__button.is-active {
+    background: var(--ink);
+    color: var(--cream);
+}

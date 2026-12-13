@@ -22,6 +22,7 @@ export async function savePosts(posts, source) {
                     week,
                 },
                 $min: { rank: post.rank },
+                $set: { lastSeenAt: new Date() },
             },
             { upsert: true }
         );

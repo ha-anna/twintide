@@ -24,3 +24,12 @@ export const NAV_ITEMS = [
     { to: '/', label: '개요' },
     { to: '/tags', label: '태그' },
 ];
+
+// date ranges
+export const RANGE_OPTIONS = [
+    { days: 1, label: '1일' },
+    { days: 3, label: '3일' },
+    { days: 5, label: '5일' },
+    { days: 7, label: '7일' },
+];
+export const DEFAULT_RANGE_DAYS = 7;

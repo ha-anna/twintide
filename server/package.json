@@ -7,7 +7,8 @@
         "dev": "node --watch --env-file=.env index.js",
         "start": "node index.js",
         "crawl": "node --env-file=.env crawler/index.js",
-        "renormalize": "node --env-file=.env scripts/renormalize.js"
+        "renormalize": "node --env-file=.env scripts/renormalize.js",
+        "backfill": "node --env-file=.env scripts/backfill-last-seen.js"
     },
     "keywords": [],
     "author": "",
