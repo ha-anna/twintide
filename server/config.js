@@ -10,7 +10,6 @@ export const USER_AGENT = 'twintide-student-project (CSE4177, Sogang University)
 
 // api
 export const TOP_TAGS_LIMIT = 20;
-export const DEFAULT_POSTS_LIMIT = 5;
 
 // logging
 export const REQUEST_LOG_FORMAT = process.env.NODE_ENV === 'production' ? 'combined' : 'dev';
@@ -24,3 +23,11 @@ export const MS_PER_DAY = 24 * 60 * 60 * 1000;
 // tag report
 export const TAG_REPORT_DAYS = 30;
 export const TAG_REPORT_MIN_COUNT = 2;
+
+// dev.to tags that mark a post type, not a topic
+export const IGNORED_TAGS = ['discuss', 'showdev', 'watercooler', 'devchallenge'];
+
+// overview sections
+export const TOP_POSTS_LIMIT = 4;
+export const SIDE_TAGS_LIMIT = 6;
+export const RARE_SHARE_PERCENT = 1;

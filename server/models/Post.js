@@ -15,5 +15,6 @@ const postSchema = new mongoose.Schema({
 });
 
 postSchema.index({ url: 1, week: 1 }, { unique: true });
+postSchema.index({ lastSeenAt: 1 });
 
 export default mongoose.model('Post', postSchema);
