@@ -8,9 +8,9 @@ The design guide for twintide: colors, typography, logo, icons, and how the desi
 
 ## 문서 / Documents
 
-| 문서                                         | Document                                          | 내용 / Contents                                                                       |
-| -------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [디자인 과정 (한국어)](design-process.ko.md) | [Design process (English)](design-process.eng.md) | 원칙, 컬러, 서체, 로고, 아이콘, 과정 / Principles, colors, type, logo, icons, process |
+| 문서                                         | Document                                         | 내용 / Contents                                                                       |
+| -------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| [디자인 과정 (한국어)](design-process.ko.md) | [Design process (English)](design-process.en.md) | 원칙, 컬러, 서체, 로고, 아이콘, 과정 / Principles, colors, type, logo, icons, process |
 
 ## 에셋 / Assets
 

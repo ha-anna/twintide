@@ -2,11 +2,10 @@
 
 [한국어](README.md) | **English**
 
-Documentation for twintide: why it exists, how it is built, where the numbers come from, and how it looks.
+Documentation for twintide's design.
 
 ## Documents
 
-| Topic        | Document                                        | Contents                                                          |
-| ------------ | ----------------------------------------------- | ----------------------------------------------------------------- |
-| Design       | [Design process](design/design-process.en.md)  | Colors, type, logo, icons, process ([assets](design/README.md))   |
-
+| Topic  | Document                                      | Contents                                                        |
+| ------ | --------------------------------------------- | --------------------------------------------------------------- |
+| Design | [Design process](design/design-process.en.md) | Colors, type, logo, icons, process ([assets](design/README.md)) |
