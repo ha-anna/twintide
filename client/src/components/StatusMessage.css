@@ -1,0 +1,11 @@
+.status-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
+    font-weight: 700;
+}
+
+.status-message--loading {
+    color: var(--muted);
+}

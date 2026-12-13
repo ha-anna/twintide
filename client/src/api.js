@@ -12,6 +12,14 @@ export function fetchStats(days) {
     return get(`/stats?days=${days}`);
 }
 
-export function fetchPosts(source, limit) {
-    return get(`/posts?source=${source}&limit=${limit}`);
+export function fetchTags(days) {
+    return get(`/tags?days=${days}`);
+}
+
+export function statsRequest(days) {
+    return { key: `stats-${days}`, load: () => fetchStats(days) };
+}
+
+export function tagsRequest(days) {
+    return { key: `tags-${days}`, load: () => fetchTags(days) };
 }

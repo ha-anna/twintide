@@ -69,6 +69,10 @@ button {
     padding: 24px 32px 64px;
 }
 
+.page__main {
+    min-height: 70vh;
+}
+
 /* shared utilities */
 .card {
     background: #fff;
@@ -89,4 +93,31 @@ button {
 
 .text-devto {
     color: var(--bonbon-ink);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.is-reloading {
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 720px) {
+    .split-grid {
+        grid-template-columns: 1fr;
+    }
 }
