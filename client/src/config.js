@@ -3,8 +3,8 @@ export const API_BASE = '/api';
 
 // sites we compare
 export const SOURCES = {
-    velog: { label: 'velog', region: '한국' },
-    devto: { label: 'dev.to', region: '해외' },
+    velog: { label: 'velog', region: '한국', color: 'var(--cobalt)', textColor: '#fff' },
+    devto: { label: 'dev.to', region: '해외', color: 'var(--bonbon)', textColor: 'var(--ink)' },
 };
 
 // tag comparison

@@ -1,3 +1,74 @@
+:root {
+    /* velog */
+    --cobalt: #2340e8;
+    --cobalt-ink: #1a30b8;
+    --cobalt-soft: #dee3fc;
+
+    /* dev.to */
+    --bonbon: #ff8fc1;
+    --bonbon-deep: #e0458c;
+    --bonbon-ink: #b02a6b;
+    --bonbon-soft: #ffe3ef;
+
+    /* accents: never data */
+    --lime: #c6f24e;
+    --tomato: #ff4a1c;
+
+    /* neutrals */
+    --cream: #fff8ee;
+    --ink: #17151f;
+    --muted: #4a4553;
+    --track: #f1ece4;
+
+    /* type */
+    --font-ko: 'Noto Sans KR', system-ui, sans-serif;
+    --font-ui: 'Bricolage Grotesque', 'Noto Sans KR', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+    /* shape */
+    --radius: 22px;
+    --border: 2px solid var(--ink);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--font-ko);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+}
+
 /* shared utilities */
 .card {
     background: #fff;
