@@ -4,11 +4,11 @@ import { logger } from '../utils/logger.js';
 import { normalizeTags } from '../utils/tags.js';
 import { LOG_EACH_POST } from '../config.js';
 
-// "리액트, react" → "react" (only shows an arrow when something changed)
+// "리액트, react" -> "react" (only shows an arrow when something changed)
 function describeTags(rawTags, tags) {
     const before = rawTags.join(', ');
     const after = tags.join(', ');
-    return before === after ? after : `${before} → ${after}`;
+    return before === after ? after : `${before} -> ${after}`;
 }
 
 export async function savePosts(posts, source) {

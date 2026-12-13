@@ -10,7 +10,7 @@ function toPercent(count, total) {
     return Number(((count / total) * 100).toFixed(1));
 }
 
-// ?days=3 → 3, anything not allowed → the default
+// ?days=3 -> 3, anything not allowed -> the default
 function parseDays(value) {
     const days = Number(value);
     return RANGE_DAYS.includes(days) ? days : DEFAULT_RANGE_DAYS;
