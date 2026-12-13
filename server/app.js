@@ -3,7 +3,7 @@ import morgan from 'morgan';
 import { connectDB } from './db.js';
 import { REQUEST_LOG_FORMAT } from './config.js';
 import statsRouter from './routes/stats.js';
-import postsRouter from './routes/posts.js';
+import tagsRouter from './routes/tags.js';
 
 const app = express();
 
@@ -23,6 +23,6 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/stats', statsRouter);
-app.use('/api/posts', postsRouter);
+app.use('/api/tags', tagsRouter);
 
 export default app;
