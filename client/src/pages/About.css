@@ -1,0 +1,35 @@
+.about__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 0 28px;
+}
+
+.about__eyebrow {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.about__title {
+    font-size: 40px;
+    letter-spacing: -1.5px;
+}
+
+.about__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.about__heading {
+    font-size: 18px;
+}
+
+.about__text {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
