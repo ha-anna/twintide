@@ -2,8 +2,8 @@ name: Daily Crawl
 
 on:
     schedule:
-        - cron: '16 21 * * *'
-        - cron: '16 9 * * *'
+        - cron: '17 21 * * *'
+        - cron: '17 9 * * *'
     workflow_dispatch:
 
 jobs:
