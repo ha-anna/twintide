@@ -1,5 +1,6 @@
 import puppeteer from 'puppeteer';
 import { logger } from '../utils/logger.js';
+import { findStoredPosts } from './stored.js';
 import { MAX_POSTS, SCROLL_DELAY_MS, MAX_SCROLLS, USER_AGENT, CRAWL_DELAY_MS } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
@@ -71,14 +72,26 @@ export async function crawlVelog() {
     const posts = [];
     try {
         const links = await getPostLinks(page);
-        logger.info(`velog: found ${links.length} post links`);
+        // same url form getPostInfo saves, so we can match stored posts
+        const postLinks = links.slice(0, MAX_POSTS).map((link) => decodeURI(link));
 
-        const postLinks = links.slice(0, MAX_POSTS);
+        const stored = await findStoredPosts('velog', postLinks);
+        logger.info(`velog: found ${postLinks.length} posts, ${stored.size} already saved before`);
+
         for (const [index, url] of postLinks.entries()) {
+            const rank = index + 1;
+
+            // known post: reuse what we saved, no need to open its page again
+            const known = stored.get(url);
+            if (known) {
+                posts.push({ ...known, url, rank });
+                continue;
+            }
+
             const post = await getPostInfo(page, url);
-            post.rank = index + 1;
+            post.rank = rank;
             posts.push(post);
-            logger.info(`velog: ${index + 1}/${postLinks.length} ${post.tags.length} tags`);
+            logger.info(`velog: ${rank}/${postLinks.length} opened, ${post.tags.length} tags`);
             await sleep(CRAWL_DELAY_MS);
         }
     } finally {
