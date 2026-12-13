@@ -9,7 +9,7 @@ const postSchema = new mongoose.Schema({
     tags: [String],
     url: { type: String, required: true },
     week: { type: String, required: true }, // "2026-W50"
-    rank: Number, // best position on the trending list this week (1 = top)
+    rank: Number, // best position on the daily trending list this week (1 = top)
     collectedAt: { type: Date, default: Date.now },
     lastSeenAt: Date, // last time the crawler saw this post on a trending list
 });

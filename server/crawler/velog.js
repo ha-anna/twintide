@@ -4,7 +4,7 @@ import { findStoredPosts } from './stored.js';
 import { MAX_POSTS, SCROLL_DELAY_MS, MAX_SCROLLS, USER_AGENT, CRAWL_DELAY_MS } from '../config.js';
 
 const BASE_URL = 'https://velog.io';
-const TRENDING_URL = BASE_URL + '/trending/week';
+const TRENDING_URL = BASE_URL + '/trending/day';
 
 function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));

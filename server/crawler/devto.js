@@ -3,7 +3,7 @@ import { MAX_POSTS, USER_AGENT } from '../config.js';
 const API_URL = 'https://dev.to/api/articles';
 
 export async function crawlDevto() {
-    const url = `${API_URL}?top=7&per_page=${MAX_POSTS}`;
+    const url = `${API_URL}?top=1&per_page=${MAX_POSTS}`;
     const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
 
     if (!res.ok) {
