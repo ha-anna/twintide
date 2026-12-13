@@ -1,6 +1,6 @@
 import express from 'express';
 import Post from '../models/Post.js';
-import { SOURCES, TOP_TAGS_LIMIT, SIDE_TAGS_LIMIT, RARE_SHARE_PERCENT } from '../config.js';
+import { SOURCES, TOP_TAGS_LIMIT, SIDE_TAGS_LIMIT, MIN_TAG_POSTS } from '../config.js';
 import { getTagStats, parseDays } from '../utils/tagStats.js';
 import { getTopPosts } from '../utils/topPosts.js';
 
@@ -10,7 +10,11 @@ const router = express.Router();
 function getSideTags(tags, source) {
     const others = SOURCES.filter((s) => s !== source);
     return tags
-        .filter((t) => t[source] > 0 && others.every((s) => t[s] < RARE_SHARE_PERCENT))
+        .filter(
+            (t) =>
+                t.counts[source] >= MIN_TAG_POSTS &&
+                others.every((s) => t.counts[s] < MIN_TAG_POSTS)
+        )
         .sort((a, b) => b[source] - a[source])
         .slice(0, SIDE_TAGS_LIMIT)
         .map((t) => ({ tag: t.tag, share: t[source] }));

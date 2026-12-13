@@ -27,9 +27,10 @@ export async function getTagStats(days) {
 
     // both queries run at the same time
     const [totalCounts, counts] = await Promise.all([
-        // how many posts each site has in the range
+        // how many posts each site has in the range (only posts with at least one counted tag)
         Post.aggregate([
             ...uniquePostsSince(cutoff),
+            { $match: { tags: { $elemMatch: { $nin: IGNORED_TAGS } } } },
             { $group: { _id: '$source', count: { $sum: 1 } } },
         ]),
         // count each tag per site
@@ -50,10 +51,14 @@ export async function getTagStats(days) {
     for (const { _id, count } of counts) {
         const { tag, source } = _id;
         if (!tags[tag]) {
-            tags[tag] = { tag };
-            for (const s of SOURCES) tags[tag][s] = 0;
+            tags[tag] = { tag, counts: {} };
+            for (const s of SOURCES) {
+                tags[tag][s] = 0;
+                tags[tag].counts[s] = 0;
+            }
         }
         tags[tag][source] = toPercent(count, totals[source]);
+        tags[tag].counts[source] = count;
     }
 
     const total = (row) => SOURCES.reduce((sum, s) => sum + row[s], 0);
