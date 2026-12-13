@@ -13,10 +13,12 @@ export function getTopPosts(source, days) {
                 title: { $first: '$title' },
                 author: { $first: '$author' },
                 tags: { $first: '$tags' },
-                rank: { $first: '$rank' },
+                rank: { $min: '$rank' },
+                lastSeenAt: { $max: '$lastSeenAt' },
             },
         },
-        { $sort: { rank: 1 } },
+        // best rank first; among equal ranks, the most recently trending one; then by url
+        { $sort: { rank: 1, lastSeenAt: -1, _id: 1 } },
         { $limit: TOP_POSTS_LIMIT },
         { $project: { _id: 0, url: '$_id', title: 1, author: 1, tags: 1 } },
     ]);
