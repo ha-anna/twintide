@@ -1,7 +1,7 @@
 {
     "name": "twintide",
     "version": "1.0.0",
-    "description": "**한국어** | [English](README.en.md)",
+    "description": "velog vs dev.to developer tag trends",
     "main": "index.js",
     "directories": {
         "doc": "docs"

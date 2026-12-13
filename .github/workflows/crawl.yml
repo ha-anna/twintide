@@ -2,8 +2,8 @@ name: Daily Crawl
 
 on:
     schedule:
-        - cron: '00 21 * * *'
-        - cron: '00 9 * * *'
+        - cron: '16 21 * * *'
+        - cron: '16 9 * * *'
     workflow_dispatch:
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
 
             - run: npm ci
 
-            - run: npx puppeteer browser install chrome
+            - run: npx puppeteer browserd install chrome
 
             - run: node crawler/index.js
               env:
