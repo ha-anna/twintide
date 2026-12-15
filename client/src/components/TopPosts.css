@@ -1,0 +1,50 @@
+.top-posts__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.top-posts__dot {
+    width: 14px;
+    height: 14px;
+    border: var(--border);
+    border-radius: 50%;
+}
+
+.top-posts__list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.top-posts__item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1.5px dashed var(--track);
+}
+
+.top-posts__rank {
+    padding-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.top-posts__link {
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.top-posts__link:hover {
+    text-decoration: underline;
+}
+
+.top-posts__meta {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}

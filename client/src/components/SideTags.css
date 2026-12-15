@@ -1,0 +1,38 @@
+.side-tags__title {
+    font-size: 18px;
+}
+
+.side-tags__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-tags__chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.side-tags__chip--velog {
+    background: var(--cobalt-soft);
+    color: var(--cobalt-ink);
+}
+
+.side-tags__chip--devto {
+    background: var(--bonbon-soft);
+    color: var(--bonbon-ink);
+}
+
+.side-tags__share {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+}
