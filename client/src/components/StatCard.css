@@ -1,0 +1,49 @@
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px;
+    background: #fff;
+    border: var(--border);
+    border-radius: var(--radius);
+}
+
+.stat-card--dark {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+.stat-card--velog {
+    background: var(--cobalt-soft);
+}
+
+.stat-card--split {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+}
+
+.stat-card--split .stat-card__labels {
+    padding: 14px 18px;
+}
+
+.stat-card__labels {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-card__label {
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.stat-card__note {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.stat-card--devto {
+    background: var(--bonbon-soft);
+}
