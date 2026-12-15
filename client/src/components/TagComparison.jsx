@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SORT_OPTIONS, VISIBLE_TAGS, DEFAULT_SORT } from '../config.js';
 import './TagComparison.css';
+import { getKind } from '../utils/tags.js';
 
 function sortTags(tags, sortBy) {
     const sorted = [...tags];
@@ -15,7 +16,7 @@ function sortTags(tags, sortBy) {
 export default function TagComparison({ tags }) {
     const [sortBy, setSortBy] = useState(DEFAULT_SORT);
 
-    const sharedTags = tags.filter((t) => t.velog > 0 && t.devto > 0);
+    const sharedTags = tags.filter((t) => getKind(t) === 'shared');
     const rows = sortTags(sharedTags, sortBy);
 
     // the biggest value fills the whole bar, the rest scale to it
