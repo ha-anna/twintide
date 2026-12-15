@@ -1,0 +1,160 @@
+.tags__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 0 20px;
+}
+
+.tags__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.tags__title {
+    margin-top: 12px;
+    font-size: 44px;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.tags__search input {
+    width: 320px;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+    border: var(--border);
+    border-radius: 999px;
+    background: #fff;
+    font: inherit;
+    font-size: 15px;
+}
+
+.tags__list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tags__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.tags__filter {
+    border: var(--border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.tags__filter.is-active {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+.tags__count {
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+.tags__row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 4px;
+    border-top: 1.5px dashed #d8d1c6;
+}
+
+.tags__row--head {
+    border-top: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tags__name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.tags__badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tags__badge--shared {
+    background: var(--lime);
+}
+
+.tags__badge--velog {
+    background: var(--cobalt-soft);
+    color: var(--cobalt-ink);
+}
+
+.tags__badge--devto {
+    background: var(--bonbon-soft);
+    color: var(--bonbon-ink);
+}
+
+.tags__cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tags__track {
+    flex: 1;
+    height: 14px;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+}
+
+.tags__bar {
+    border-radius: 999px;
+}
+
+.tags__bar--velog {
+    background: var(--cobalt);
+}
+
+.tags__bar--devto {
+    background: var(--bonbon-deep);
+}
+
+.tags__value {
+    width: 44px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tags__more {
+    align-self: center;
+    margin-top: 18px;
+    padding: 10px 22px;
+    border: var(--border);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.tags__more:hover {
+    background: var(--ink);
+    color: var(--cream);
+}
