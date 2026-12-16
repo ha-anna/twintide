@@ -29,6 +29,7 @@ export const RANGE_OPTIONS = [
     { days: 3, label: '3일' },
     { days: 5, label: '5일' },
     { days: 7, label: '7일' },
+    { days: 0, label: '선택' }
 ];
 export const DEFAULT_RANGE_DAYS = 7;
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;

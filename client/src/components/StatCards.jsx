@@ -23,7 +23,7 @@ export default function StatCards({ totals, tags }) {
 
     return (
         <section className="stat-cards">
-            <StatCard label="수집한 글" note="태그가 있는 글" variant="split">
+            <StatCard label="수집한 글" note="태그가 있는 글 · 비교는 비율(%)로" variant="split">
                 {Object.entries(SOURCES).map(([key, source]) => (
                     <div
                         key={key}
