@@ -51,12 +51,26 @@ async function getPostLinks(page) {
         logger.warn(
             `velog: GraphQL fetch failed (${err.message}), falling back to Puppeteer scroll`
         );
-        await page.goto(TRENDING_URL, { waitUntil: 'networkidle2' });
+        await page.goto(TRENDING_URL, { waitUntil: 'networkidle2', timeout: 30000 });
+        await sleep(3000); // give React time to render
         for (let i = 0; i < MAX_SCROLLS; i++) {
             await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
             await sleep(SCROLL_DELAY_MS);
         }
-        return page.evaluate(findPostLinks);
+        return page.evaluate(() => {
+            const POST_LINK = /^\/@[^/]+\/[^/?#]+$/;
+            const NOT_POSTS = ['posts', 'series', 'about', 'followers', 'followings'];
+            const result = [];
+            const anchors = document.querySelectorAll('a');
+            for (const a of anchors) {
+                const path = new URL(a.href).pathname;
+                if (!POST_LINK.test(path)) continue;
+                const slug = path.split('/')[2];
+                if (NOT_POSTS.includes(slug)) continue;
+                result.push(a.href);
+            }
+            return result;
+        });
     }
 }
 
