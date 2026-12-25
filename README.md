@@ -28,10 +28,10 @@
 
 ## 데이터 수집
 
-| 출처   | 방식                                                                                 | 비고                                         |
-| ------ | ------------------------------------------------------------------------------------ | -------------------------------------------- |
+| 출처   | 방식                                                                                                                                                                 | 비고                                         |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | velog  | Puppeteer(puppeteer-extra-plugin-stealth)로 일간 트렌딩 목록(`/trending/day`)을 수집하고 게시글 페이지에서 태그 추출. GraphQL API가 차단되면 Puppeteer 스크롤로 대체 | 공개 API가 없고 화면이 JavaScript로 렌더링됨 |
-| dev.to | 공식 Forem API (`/api/articles?top=1`, 최근 하루 인기 글)                            | 공개 API 사용                                |
+| dev.to | 공식 Forem API (`/api/articles?top=1`, 최근 하루 인기 글)                                                                                                            | 공개 API 사용                                |
 
 - 제목, 작성자, 태그, 원문 링크만 저장합니다. **본문은 저장하지 않습니다.**
 - 요청 사이에 간격을 두고, User-Agent는 일반 브라우저로 설정합니다.
@@ -77,13 +77,13 @@ cron-job.org / launchd (하루 2회)
 
 ## 기술 스택
 
-| 구분     | 기술                                     | 선택 이유                                   |
-| -------- | ---------------------------------------- | ------------------------------------------- |
-| Frontend | React 19, Vite, React Router 7, Recharts | 수업의 MERN 스택, 빠른 개발 환경, 추이 차트 |
-| Backend  | Node.js 22, Express 5, morgan            | 수업의 MERN 스택, 간단한 REST API           |
-| Database | MongoDB Atlas, Mongoose 9                | 태그 배열 저장과 집계(aggregation)에 적합   |
-| 수집     | Puppeteer 26 (puppeteer-extra-plugin-stealth), fetch, GitHub Actions | 별도 서버 없이 예약 실행 |
-| 배포     | Vercel (client, server 각각)             | 무료, 가장 단순한 배포 구성                 |
+| 구분     | 기술                                                                 | 선택 이유                                   |
+| -------- | -------------------------------------------------------------------- | ------------------------------------------- |
+| Frontend | React 19, Vite, React Router 7, Recharts                             | 수업의 MERN 스택, 빠른 개발 환경, 추이 차트 |
+| Backend  | Node.js 22, Express 5, morgan                                        | 수업의 MERN 스택, 간단한 REST API           |
+| Database | MongoDB Atlas, Mongoose 9                                            | 태그 배열 저장과 집계(aggregation)에 적합   |
+| 수집     | Puppeteer 26 (puppeteer-extra-plugin-stealth), fetch, GitHub Actions | 별도 서버 없이 예약 실행                    |
+| 배포     | Vercel (client, server 각각)                                         | 무료, 가장 단순한 배포 구성                 |
 
 ## 설계 결정
 

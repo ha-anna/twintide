@@ -28,10 +28,10 @@ A web service that compares what Korean developers (velog) and international dev
 
 ## Data Collection
 
-| Source | Method                                                                                                          | Notes                                             |
-| ------ | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Source | Method                                                                                                                                                                                                                | Notes                                             |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | velog  | Collects the daily trending list (`/trending/day`) using Puppeteer (with puppeteer-extra-plugin-stealth) and extracts tags from individual post pages. Falls back to Puppeteer scroll when the GraphQL API is blocked | No public API; pages are rendered with JavaScript |
-| dev.to | Official Forem API (`/api/articles?top=1`, popular posts from the past day)                                     | Uses a public API                                 |
+| dev.to | Official Forem API (`/api/articles?top=1`, popular posts from the past day)                                                                                                                                           | Uses a public API                                 |
 
 - Only post titles, authors, tags, and original URLs are stored. **Article content is not stored.**
 - Requests are spaced out, and the User-Agent identifies a standard browser.
@@ -77,13 +77,13 @@ The data collection layer (crawler) and the serving layer (API) share only the d
 
 ## Tech Stack
 
-| Category        | Technology                                      | Rationale                                                     |
-| --------------- | ----------------------------------------------- | ------------------------------------------------------------- |
-| Frontend        | React 19, Vite, React Router 7, Recharts        | Course MERN stack, fast development, charts for trend data    |
-| Backend         | Node.js 22, Express 5, morgan                   | Course MERN stack and straightforward REST API implementation |
-| Database        | MongoDB Atlas, Mongoose 9                       | Well suited for storing tag arrays and performing aggregation |
-| Data collection | Puppeteer 26 (puppeteer-extra-plugin-stealth), fetch, GitHub Actions | Scheduled execution without a dedicated server |
-| Deployment      | Vercel (separate client and server deployments) | Free and straightforward deployment setup                     |
+| Category        | Technology                                                           | Rationale                                                     |
+| --------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Frontend        | React 19, Vite, React Router 7, Recharts                             | Course MERN stack, fast development, charts for trend data    |
+| Backend         | Node.js 22, Express 5, morgan                                        | Course MERN stack and straightforward REST API implementation |
+| Database        | MongoDB Atlas, Mongoose 9                                            | Well suited for storing tag arrays and performing aggregation |
+| Data collection | Puppeteer 26 (puppeteer-extra-plugin-stealth), fetch, GitHub Actions | Scheduled execution without a dedicated server                |
+| Deployment      | Vercel (separate client and server deployments)                      | Free and straightforward deployment setup                     |
 
 ## Design Decisions
 
