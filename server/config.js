@@ -6,7 +6,8 @@ export const MAX_POSTS = 100;
 export const CRAWL_DELAY_MS = 2000;
 export const SCROLL_DELAY_MS = 1500;
 export const MAX_SCROLLS = 10;
-export const USER_AGENT = 'twintide-student-project (CSE4177, Sogang University)';
+export const USER_AGENT =
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 // api
 export const TOP_TAGS_LIMIT = 20;
