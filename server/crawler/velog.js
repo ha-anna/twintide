@@ -63,7 +63,7 @@ async function getPostInfo(page, url) {
 
 export async function crawlVelog() {
     const browser = await puppeteer.launch({
-        headless: true,
+        headless: 'shell',
         args: process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : [],
     });
     const page = await browser.newPage();
