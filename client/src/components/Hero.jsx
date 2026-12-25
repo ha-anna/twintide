@@ -6,7 +6,7 @@ import { STAR_VIEWBOX, starPoints } from '../utils/shapes.js';
 const BURST = starPoints(12, 58, 40);
 const SPARKLE = starPoints(4, 58, 16);
 
-export default function Hero({ days, updatedAt }) {
+export default function Hero({ start, end, updatedAt }) {
     return (
         <section className="hero">
             <svg
@@ -25,7 +25,7 @@ export default function Hero({ days, updatedAt }) {
             </svg>
 
             <div className="hero__text">
-                <span className="hero__eyebrow">{formatRange(days)}</span>
+                <span className="hero__eyebrow">{formatRange(start, end)}</span>
                 <h1 className="hero__title">
                     요즘, <span className="hero__highlight hero__highlight--velog">한국</span>과{' '}
                     <span className="hero__highlight hero__highlight--devto">해외</span>

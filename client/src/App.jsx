@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { statsRequest, tagsRequest, dailyRequest } from './api.js';
 import { daysAgo, today } from './utils/date.js';
-import { preload } from './hooks/useApi.js';
+import { preload, useApi } from './hooks/useApi.js';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import Overview from './pages/Overview.jsx';
@@ -12,17 +12,19 @@ import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
     const [range, setRange] = useState({ start: daysAgo(7), end: today() });
+    const { data: statsData } = useApi(statsRequest(range.start, range.end));
 
-    // load both pages for the chosen range, so switching pages is instant
     useEffect(() => {
         preload(statsRequest(range.start, range.end));
         preload(tagsRequest(range.start, range.end));
         preload(dailyRequest(range.start, range.end));
     }, [range.start, range.end]);
 
+    const dataStart = statsData?.dataStart?.slice(0, 10) ?? null;
+
     return (
         <div className="page">
-            <Header range={range} onRangeChange={setRange} />
+            <Header range={range} onRangeChange={setRange} dataStart={dataStart} />
             <main className="page__main">
                 <Routes>
                     <Route path="/" element={<Overview range={range} />} />
