@@ -21,7 +21,7 @@ export default function Overview({ range }) {
         <>
             {error && <StatusMessage type="error" message={`${error} · ${STALE_NOTE}`} />}
             <div className={stale ? 'is-reloading' : ''}>
-                <Hero days={stats.days} updatedAt={stats.updatedAt} />
+                <Hero start={stats.start} end={stats.end} updatedAt={stats.updatedAt} />
                 <StatCards totals={stats.totals} tags={stats.tags} />
                 <div className="overview-tags__container">
                     <TagComparison tags={stats.tags} />
