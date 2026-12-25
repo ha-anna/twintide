@@ -42,9 +42,7 @@ async function getPostLinks() {
         }),
     });
     const { data } = await res.json();
-    return data.trendingPosts.map(
-        (p) => `${BASE_URL}/@${p.user.username}/${p.url_slug}`
-    );
+    return data.trendingPosts.map((p) => `${BASE_URL}/@${p.user.username}/${p.url_slug}`);
 }
 
 async function getPostInfo(page, url) {
