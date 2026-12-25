@@ -67,7 +67,7 @@ export async function crawlVelog() {
         args: process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : [],
     });
     const page = await browser.newPage();
-    await page.setUserAgent2({ userAgent: USER_AGENT });
+    await page.setUserAgent(USER_AGENT);
 
     const posts = [];
     try {
