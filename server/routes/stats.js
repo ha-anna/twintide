@@ -54,7 +54,7 @@ router.get('/', async (req, res) => {
         updatedAt,
         dataStart,
         totals,
-        tags,
+        tags: tags.slice(0, 20),
         sideTags,
         topPosts,
     });
