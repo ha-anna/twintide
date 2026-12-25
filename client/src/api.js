@@ -8,18 +8,26 @@ async function get(path) {
     return res.json();
 }
 
-export function fetchStats(days) {
-    return get(`/stats?days=${days}`);
+export function fetchStats(start, end) {
+    return get(`/stats?start=${start}&end=${end}`);
 }
 
-export function fetchTags(days) {
-    return get(`/tags?days=${days}`);
+export function fetchTags(start, end) {
+    return get(`/tags?start=${start}&end=${end}`);
 }
 
-export function statsRequest(days) {
-    return { key: `stats-${days}`, load: () => fetchStats(days) };
+export function statsRequest(start, end) {
+    return { key: `stats-${start}-${end}`, load: () => fetchStats(start, end) };
 }
 
-export function tagsRequest(days) {
-    return { key: `tags-${days}`, load: () => fetchTags(days) };
+export function tagsRequest(start, end) {
+    return { key: `tags-${start}-${end}`, load: () => fetchTags(start, end) };
+}
+
+export function fetchDaily(start, end) {
+    return get(`/daily?start=${start}&end=${end}`);
+}
+
+export function dailyRequest(start, end) {
+    return { key: `daily-${start}-${end}`, load: () => fetchDaily(start, end) };
 }

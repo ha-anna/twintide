@@ -24,15 +24,15 @@ export const NAV_ITEMS = [
 ];
 
 // date ranges
-export const RANGE_OPTIONS = [
+export const RANGE_PRESETS = [
     { days: 1, label: '1일' },
     { days: 3, label: '3일' },
     { days: 5, label: '5일' },
     { days: 7, label: '7일' },
-    { days: 0, label: '선택' }
 ];
-export const DEFAULT_RANGE_DAYS = 7;
+export const MAX_RANGE_DAYS = 31;
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
+export const DEFAULT_RANGE_DAYS = 7;
 
 // tag list
 export const TAG_FILTERS = [

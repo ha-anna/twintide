@@ -3,7 +3,7 @@ import { NAV_ITEMS } from '../config.js';
 import RangeSelector from './RangeSelector.jsx';
 import './Header.css';
 
-export default function Header({ days, onDaysChange }) {
+export default function Header({ range, onRangeChange }) {
     return (
         <header className="header">
             <div className="header__left">
@@ -28,7 +28,7 @@ export default function Header({ days, onDaysChange }) {
                 </nav>
             </div>
 
-            <RangeSelector days={days} onChange={onDaysChange} />
+            <RangeSelector range={range} onChange={onRangeChange} />
         </header>
     );
 }
