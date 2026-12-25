@@ -1,11 +1,9 @@
 import Post from '../models/Post.js';
-import { MS_PER_DAY, TOP_POSTS_LIMIT } from '../config.js';
+import { TOP_POSTS_LIMIT } from '../config.js';
 
-export function getTopPosts(source, days) {
-    const cutoff = new Date(Date.now() - days * MS_PER_DAY);
-
+export function getTopPosts(source, start, end) {
     return Post.aggregate([
-        { $match: { source, lastSeenAt: { $gte: cutoff } } },
+        { $match: { source, lastSeenAt: { $gte: start, $lte: end } } },
         { $sort: { rank: 1, lastSeenAt: -1 } },
         {
             $group: {

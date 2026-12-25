@@ -1,14 +1,13 @@
 import Post from '../models/Post.js';
 import {
     SOURCES,
-    RANGE_DAYS,
     DEFAULT_RANGE_DAYS,
+    MAX_RANGE_DAYS,
     MS_PER_DAY,
     IGNORED_TAGS,
     IGNORED_TAG_PATTERN,
 } from '../config.js';
 
-// tag names and patterns left out of every count
 const SKIPPED_TAGS = [...IGNORED_TAGS, IGNORED_TAG_PATTERN];
 
 // share of posts as a percentage, rounded to one decimal (12.5)
@@ -17,35 +16,50 @@ function toPercent(count, total) {
     return Number(((count / total) * 100).toFixed(1));
 }
 
-// ?days=3 -> 3, anything not allowed -> the default
-export function parseDays(value) {
-    const days = Number(value);
-    return RANGE_DAYS.includes(days) ? days : DEFAULT_RANGE_DAYS;
+// ?start=2026-12-10&end=2026-12-16 → { start: Date, end: Date }
+// ?days=7 → last 7 days (backward compatible)
+// anything invalid → last DEFAULT_RANGE_DAYS days
+export function parseRange(query) {
+    const now = new Date();
+
+    if (query.start && query.end) {
+        const start = new Date(query.start + 'T00:00:00');
+        const end = new Date(query.end + 'T23:59:59.999');
+        if (isNaN(start) || isNaN(end) || end < start) return fallback(now);
+        const gap = Math.round((end - start) / MS_PER_DAY);
+        if (gap > MAX_RANGE_DAYS) return fallback(now);
+        return { start, end };
+    }
+
+    const days = Number(query.days);
+    if (Number.isInteger(days) && days >= 1 && days <= MAX_RANGE_DAYS) {
+        return { start: new Date(now.getTime() - days * MS_PER_DAY), end: now };
+    }
+
+    return fallback(now);
 }
 
-// posts seen in the range, one entry per url
-function uniquePostsSince(cutoff) {
+function fallback(now) {
+    return { start: new Date(now.getTime() - DEFAULT_RANGE_DAYS * MS_PER_DAY), end: now };
+}
+
+function uniquePostsBetween(start, end) {
     return [
-        { $match: { lastSeenAt: { $gte: cutoff } } },
+        { $match: { lastSeenAt: { $gte: start, $lte: end } } },
         { $group: { _id: '$url', source: { $first: '$source' }, tags: { $first: '$tags' } } },
     ];
 }
 
 // all tags seen in the last `days`, most used first
-export async function getTagStats(days) {
-    const cutoff = new Date(Date.now() - days * MS_PER_DAY);
-
-    // both queries run at the same time
+export async function getTagStats(start, end) {
     const [totalCounts, counts] = await Promise.all([
-        // how many posts each site has in the range (only posts with at least one counted tag)
         Post.aggregate([
-            ...uniquePostsSince(cutoff),
+            ...uniquePostsBetween(start, end),
             { $match: { tags: { $elemMatch: { $nin: SKIPPED_TAGS } } } },
             { $group: { _id: '$source', count: { $sum: 1 } } },
         ]),
-        // count each tag per site
         Post.aggregate([
-            ...uniquePostsSince(cutoff),
+            ...uniquePostsBetween(start, end),
             { $unwind: '$tags' },
             { $match: { tags: { $nin: SKIPPED_TAGS } } },
             { $group: { _id: { tag: '$tags', source: '$source' }, count: { $sum: 1 } } },

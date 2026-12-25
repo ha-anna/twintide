@@ -1,10 +1,15 @@
 import express from 'express';
 import Post from '../models/Post.js';
-import { SOURCES, TOP_TAGS_LIMIT, SIDE_TAGS_LIMIT, MIN_TAG_POSTS } from '../config.js';
-import { getTagStats, parseDays } from '../utils/tagStats.js';
+import { SOURCES, SIDE_TAGS_LIMIT, MIN_TAG_POSTS } from '../config.js';
+import { getTagStats, parseRange } from '../utils/tagStats.js';
 import { getTopPosts } from '../utils/topPosts.js';
 
 const router = express.Router();
+
+async function getDataStart() {
+    const oldest = await Post.findOne().sort({ lastSeenAt: 1 }).select('lastSeenAt');
+    return oldest ? oldest.lastSeenAt : null;
+}
 
 // tags one site uses that the other sites almost never do
 function getSideTags(tags, source) {
@@ -26,29 +31,30 @@ async function getUpdatedAt() {
     return latest ? latest.lastSeenAt : null;
 }
 
-// GET /api/stats?days=7 → totals, top tags, side tags, top posts, last update
 router.get('/', async (req, res) => {
-    const days = parseDays(req.query.days);
+    const { start, end } = parseRange(req.query);
 
-    // everything at the same time
-    const [updatedAt, { totals, tags }, ...postLists] = await Promise.all([
+    const [{ totals, tags }, updatedAt, dataStart, ...topPostArrays] = await Promise.all([
+        getTagStats(start, end),
         getUpdatedAt(),
-        getTagStats(days),
-        ...SOURCES.map((source) => getTopPosts(source, days)),
+        getDataStart(),
+        ...SOURCES.map((source) => getTopPosts(source, start, end)),
     ]);
 
     const sideTags = {};
     const topPosts = {};
     SOURCES.forEach((source, i) => {
         sideTags[source] = getSideTags(tags, source);
-        topPosts[source] = postLists[i];
+        topPosts[source] = topPostArrays[i];
     });
 
     res.json({
-        days,
+        start: start.toISOString(),
+        end: end.toISOString(),
         updatedAt,
+        dataStart,
         totals,
-        tags: tags.slice(0, TOP_TAGS_LIMIT),
+        tags,
         sideTags,
         topPosts,
     });
