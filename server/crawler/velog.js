@@ -30,25 +30,43 @@ function findPostLinks() {
     return result;
 }
 
-async function getPostLinks() {
-    const res = await fetch(TRENDING_URL, {
-        headers: {
-            'User-Agent': USER_AGENT,
-            'Accept': 'text/html',
-        },
-    });
-    const html = await res.text();
+async function getPostLinks(page) {
+    // try fetch first (faster, no browser needed)
+    try {
+        const res = await fetch(TRENDING_URL, {
+            headers: {
+                'User-Agent': USER_AGENT,
+                'Accept': 'text/html',
+            },
+        });
+        const html = await res.text();
 
-    const POST_LINK = /href="\/@([^/]+\/[^"]+)"/g;
-    const NOT_POSTS = ['posts', 'series', 'about', 'followers', 'followings'];
-    const urls = new Set();
+        const POST_LINK = /href="\/@([^/]+\/[^"]+)"/g;
+        const NOT_POSTS = ['posts', 'series', 'about', 'followers', 'followings'];
+        const urls = new Set();
 
-    for (const [, path] of html.matchAll(POST_LINK)) {
-        const slug = path.split('/')[1];
-        if (NOT_POSTS.some((n) => decodeURIComponent(slug) === n)) continue;
-        urls.add(BASE_URL + '/@' + path);
+        for (const [, path] of html.matchAll(POST_LINK)) {
+            const slug = path.split('/')[1];
+            if (NOT_POSTS.some((n) => decodeURIComponent(slug) === n)) continue;
+            urls.add(BASE_URL + '/@' + path);
+        }
+        if (urls.size > 0) return [...urls];
+    } catch {
+        logger.info('velog: fetch failed, trying Puppeteer');
     }
-    return [...urls];
+
+    // fallback: Puppeteer with scrolling
+    await page.goto(TRENDING_URL, { waitUntil: 'networkidle2' });
+
+    let links = [];
+    for (let i = 0; i < MAX_SCROLLS; i++) {
+        links = [...new Set(await page.evaluate(findPostLinks))];
+        if (links.length >= MAX_POSTS) break;
+
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await sleep(SCROLL_DELAY_MS);
+    }
+    return links;
 }
 
 async function getPostInfo(page, url) {
