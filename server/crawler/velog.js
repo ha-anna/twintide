@@ -30,18 +30,25 @@ function findPostLinks() {
     return result;
 }
 
-async function getPostLinks(page) {
-    await page.goto(TRENDING_URL, { waitUntil: 'networkidle2' });
+async function getPostLinks() {
+    const res = await fetch(TRENDING_URL, {
+        headers: {
+            'User-Agent': USER_AGENT,
+            'Accept': 'text/html',
+        },
+    });
+    const html = await res.text();
 
-    let links = [];
-    for (let i = 0; i < MAX_SCROLLS; i++) {
-        links = [...new Set(await page.evaluate(findPostLinks))];
-        if (links.length >= MAX_POSTS) break;
+    const POST_LINK = /href="\/@([^/]+\/[^"]+)"/g;
+    const NOT_POSTS = ['posts', 'series', 'about', 'followers', 'followings'];
+    const urls = new Set();
 
-        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-        await sleep(SCROLL_DELAY_MS);
+    for (const [, path] of html.matchAll(POST_LINK)) {
+        const slug = path.split('/')[1];
+        if (NOT_POSTS.some((n) => decodeURIComponent(slug) === n)) continue;
+        urls.add(BASE_URL + '/@' + path);
     }
-    return links;
+    return [...urls];
 }
 
 async function getPostInfo(page, url) {
