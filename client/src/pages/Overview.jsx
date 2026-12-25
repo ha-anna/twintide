@@ -8,7 +8,7 @@ import StatusMessage from '../components/StatusMessage.jsx';
 import TagComparison from '../components/TagComparison.jsx';
 import TopPosts from '../components/TopPosts.jsx';
 import TrendingTags from '../components/TrendingTags.jsx';
-import './Overview.css'
+import './Overview.css';
 
 export default function Overview({ range }) {
     const { data: stats, error, stale } = useApi(statsRequest(range.start, range.end));
@@ -23,7 +23,7 @@ export default function Overview({ range }) {
             <div className={stale ? 'is-reloading' : ''}>
                 <Hero days={stats.days} updatedAt={stats.updatedAt} />
                 <StatCards totals={stats.totals} tags={stats.tags} />
-                <div className='overview-tags__container'>
+                <div className="overview-tags__container">
                     <TagComparison tags={stats.tags} />
                     <TrendingTags dailyData={dailyData} />
                 </div>
