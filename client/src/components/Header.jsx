@@ -28,7 +28,7 @@ export default function Header({ range, onRangeChange }) {
                 </nav>
             </div>
 
-            <RangeSelector range={range} onChange={onRangeChange} />
+            <RangeSelector range={range} onRangeChange={onRangeChange} />
         </header>
     );
 }
