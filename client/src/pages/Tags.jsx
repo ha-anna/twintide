@@ -15,8 +15,8 @@ import { getKind } from '../utils/tags.js';
 
 const FILTER_LABELS = Object.fromEntries(TAG_FILTERS.map((f) => [f.id, f.label]));
 
-export default function Tags({ days }) {
-    const { data, error, stale } = useApi(tagsRequest(days));
+export default function Tags({ range }) {
+    const { data, error, stale } = useApi(tagsRequest(range.start, range.end));
     const [filter, setFilter] = useState(DEFAULT_TAG_FILTER);
     const [search, setSearch] = useState('');
     // how many rows are shown, remembered per filter + search + range
@@ -35,7 +35,7 @@ export default function Tags({ days }) {
         .filter((tag) => tag.tag.includes(query));
 
     // a new filter, search or range starts again from the first page
-    const view = `${days}|${filter}|${query}`;
+    const view = `${range}|${filter}|${query}`;
     const visibleCount = shown.view === view ? shown.count : TAG_PAGE_SIZE;
     const visibleRows = rows.slice(0, visibleCount);
     const showMore = () => setShown({ view, count: visibleCount + TAG_PAGE_SIZE });

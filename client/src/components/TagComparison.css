@@ -1,3 +1,8 @@
+.tag-comparison {
+    max-width: 766px;
+    width: 100%;
+}
+
 .tag-comparison__header {
     display: flex;
     flex-wrap: wrap;
