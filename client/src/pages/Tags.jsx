@@ -51,7 +51,7 @@ export default function Tags({ range }) {
             <div className={stale ? 'is-reloading' : ''}>
                 <section className="tags__intro">
                     <div>
-                        <span className="tags__eyebrow">{formatRange(data.days)}</span>
+                        <span className="tags__eyebrow">{formatRange(data.start, data.end)}</span>
                         <h1 className="tags__title">어떤 태그가 어디서 쓰일까</h1>
                     </div>
                     <label className="tags__search">
