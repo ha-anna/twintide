@@ -11,7 +11,7 @@ A web service that compares what Korean developers (velog) and international dev
 ## Demo
 
 - Live demo: [twintide.vercel.app](https://twintide.vercel.app/)
-- Demo video: [YouTube](https://youtu.be/1F30MJU3Vj4)
+- Demo video: [YouTube](https://youtu.be/TZv1kF5eLRQ)
 
 ![Overview page](docs/design/assets/twintide-full-page.png)
 

@@ -11,7 +11,7 @@
 ## 데모
 
 - 데모 URL: [twintide.vercel.app](https://twintide.vercel.app/)
-- 시연 영상: [YouTube](https://youtu.be/1F30MJU3Vj4)
+- 시연 영상: [YouTube](https://youtu.be/TZv1kF5eLRQ)
 
 ![개요 화면](docs/design/assets/twintide-full-page.png)
 
