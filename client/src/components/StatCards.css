@@ -48,10 +48,10 @@
 
 .stat-cards__tag {
     font-weight: 800;
-    font-size: 40px;
+    font-size: 32px;
     line-height: 1;
     letter-spacing: -1.5px;
-    overflow-wrap: anywhere;
+    word-break: keep-all;
 }
 
 .stat-cards__compare {
@@ -105,8 +105,8 @@
     flex: 1;
     min-width: 0;
     font-weight: 800;
-    font-size: 28px;
+    font-size: 24px;
     line-height: 1;
     letter-spacing: -1px;
-    overflow-wrap: anywhere;
+    word-break: keep-all;
 }

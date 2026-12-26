@@ -1,7 +1,7 @@
 .overview-tags__container {
     display: flex;
     width: 100%;
-    gap: 14px;
+    gap: 18px;
 }
 .overview-tags__container > * {
     flex: 1 1 0;
