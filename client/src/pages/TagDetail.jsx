@@ -9,7 +9,7 @@ import {
     YAxis,
 } from 'recharts';
 import { SOURCES, STALE_NOTE } from '../config.js';
-import { statsRequest, dailyRequest } from '../api.js';
+import { statsRequest, dailyRequest, tagsRequest } from '../api.js';
 import { useApi } from '../hooks/useApi.js';
 import { getKind } from '../utils/tags.js';
 import { formatRange } from '../utils/week.js';
@@ -28,12 +28,14 @@ export default function TagDetail({ range }) {
         stale: statsStale,
     } = useApi(statsRequest(range.start, range.end));
     const { data: dailyData } = useApi(dailyRequest(range.start, range.end));
+    const { data: tagsData } = useApi(tagsRequest(range.start, range.end));
 
     const error = statsError;
     if (error && !statsData) return <StatusMessage type="error" message={error} />;
     if (!statsData) return <StatusMessage type="loading" />;
 
-    const tagData = statsData.tags.find((t) => t.tag === tag);
+    const tagData =
+        statsData.tags.find((t) => t.tag === tag) ?? tagsData?.tags?.find((t) => t.tag === tag);
     if (!tagData) {
         return (
             <section className="tag-detail">
