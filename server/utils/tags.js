@@ -101,7 +101,7 @@ const TRANSLATIONS = {
     이직: 'career',
     멘토링: 'career',
     포트폴리오: 'portfolio',
-    사이드프로젝트: 'sideprojects',
+    사이드프로젝트: 'sideproject',
     개발기록: 'devjournal',
     창업: 'startup',
     부트캠프: 'bootcamp',
@@ -138,7 +138,11 @@ const TRANSLATIONS = {
     데이터정합성: 'dataintegrity',
     데드락: 'deadlock',
     코드최적화: 'optimization',
-    코딩테스트: 'codingtest'
+    코테: 'codingtest',
+    코테연습: 'codingtest',
+    백준: 'codingtest',
+    프로그래머스: 'codingtest',
+    손코딩: 'codingtest',
 };
 
 // 2. merge: english spelling variants → one name
@@ -160,10 +164,6 @@ const KOREAN_MERGES = {
     회고록: '회고',
     취준: '취업',
     단편소설: '소설',
-    코테: '코딩테스트',
-    코테연습: '코딩테스트',
-    백준: '코딩테스트',
-    프로그래머스: '코딩테스트',
     개발일지: '회고',
     프로젝트회고: '회고',
     '2026회고': '회고',
@@ -171,7 +171,6 @@ const KOREAN_MERGES = {
     파이썬팁: '파이썬',
     파이썬심화: '파이썬',
     우테코: '우아한테크코스',
-    손코딩: '코딩테스트',
 };
 
 // korean tags already reviewed and kept as korean on purpose
