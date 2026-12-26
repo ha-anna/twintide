@@ -143,6 +143,8 @@ const TRANSLATIONS = {
     백준: 'codingtest',
     프로그래머스: 'codingtest',
     손코딩: 'codingtest',
+    로컬llm: 'llm',
+    회고: 'retrospective',
 };
 
 // 2. merge: english spelling variants → one name
@@ -171,6 +173,8 @@ const KOREAN_MERGES = {
     파이썬팁: '파이썬',
     파이썬심화: '파이썬',
     우테코: '우아한테크코스',
+    '1인개발': '사이드프로젝트',
+    코드잇: '코드잇스프린트',
 };
 
 // korean tags already reviewed and kept as korean on purpose

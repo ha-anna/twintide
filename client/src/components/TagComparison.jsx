@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SORT_OPTIONS, VISIBLE_TAGS, DEFAULT_SORT } from '../config.js';
 import './TagComparison.css';
 import { getKind } from '../utils/tags.js';
@@ -64,7 +65,7 @@ export default function TagComparison({ tags }) {
                             />
                         </div>
                     </div>
-                    <span className="tag-comparison__tag">{tag.tag}</span>
+                    <Link to={`/tags/${encodeURIComponent(tag.tag)}`} className="tag-comparison__tag">{tag.tag}</Link>
                     <div className="tag-comparison__side">
                         <div className="tag-comparison__track">
                             <div

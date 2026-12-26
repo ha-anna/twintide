@@ -70,3 +70,13 @@
     font: 700 13px var(--font-mono);
     white-space: nowrap;
 }
+
+a.trending-tags__tag {
+    font-weight: bold;
+    text-decoration: none;
+    color: inherit;
+}
+
+a.trending-tags__tag:hover {
+    text-decoration: underline;
+}

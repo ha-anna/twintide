@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { SOURCES } from '../config.js';
 import './SideTags.css';
 
@@ -27,13 +28,14 @@ export default function SideTags({ sideTags = {} }) {
                         ) : (
                             <ul className="side-tags__chips">
                                 {list.map((t) => (
-                                    <li
-                                        className={`side-tags__chip side-tags__chip--${source}`}
-                                        key={t.tag}
-                                    >
-                                        {t.tag}
-                                        <span className="side-tags__share">{t.share}%</span>
-                                    </li>
+                                    <Link
+    to={`/tags/${encodeURIComponent(t.tag)}`}
+    className={`side-tags__chip side-tags__chip--${source}`}
+    key={t.tag}
+>
+    {t.tag}
+    <span className="side-tags__share">{t.share}%</span>
+</Link>
                                 ))}
                             </ul>
                         )}

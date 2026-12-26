@@ -95,3 +95,12 @@
     font-size: 12px;
     font-weight: 600;
 }
+
+a.tag-comparison__tag {
+    text-decoration: none;
+    color: inherit;
+}
+
+a.tag-comparison__tag:hover {
+    text-decoration: underline;
+}

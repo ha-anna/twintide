@@ -158,3 +158,16 @@
     background: var(--ink);
     color: var(--cream);
 }
+
+.tags__name--link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.tags__name--link:hover {
+    text-decoration: none;
+}
+
+.tags__name--link:hover .tags__text {
+    text-decoration: underline;
+}

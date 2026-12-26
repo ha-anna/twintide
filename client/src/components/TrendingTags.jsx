@@ -1,4 +1,5 @@
 import { Line, LineChart, Tooltip } from 'recharts';
+import { Link } from 'react-router-dom';
 import { SOURCES } from '../config.js';
 import './TrendingTags.css';
 
@@ -87,7 +88,7 @@ export default function TrendingTags({ dailyData }) {
                         className={`trending-tags__row trending-tags__row--${source}`}
                     >
                         <div className="trending-tags__label">
-                            <strong className="trending-tags__tag">{tag}</strong>
+                            <Link to={`/tags/${encodeURIComponent(tag)}`} className="trending-tags__tag">{tag}</Link>
                             <span className={`trending-tags__platform text-${source}`}>
                                 {SOURCES[source]?.label ?? source}
                             </span>

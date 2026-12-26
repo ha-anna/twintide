@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { tagsRequest } from '../api.js';
 import {
     TAG_FILTERS,
@@ -92,12 +93,12 @@ export default function Tags({ range }) {
                         const kind = getKind(tag);
                         return (
                             <div className="tags__row" key={tag.tag}>
-                                <span className="tags__name">
-                                    {tag.tag}
-                                    <span className={`tags__badge tags__badge--${kind}`}>
+                        <Link to={`/tags/${encodeURIComponent(tag.tag)}`} className="tags__name tags__name--link">
+                            <span className="tags__text">{tag.tag}</span>
+                            <span className={`tags__badge tags__badge--${kind}`}>
                                         {FILTER_LABELS[kind]}
                                     </span>
-                                </span>
+                                </Link>
                                 <span className="tags__cell">
                                     <span className="tags__track">
                                         <span

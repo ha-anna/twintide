@@ -8,6 +8,7 @@ import Header from './components/Header.jsx';
 import Overview from './pages/Overview.jsx';
 import Tags from './pages/Tags.jsx';
 import About from './pages/About.jsx';
+import TagDetail from './pages/TagDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
                     <Route path="/" element={<Overview range={range} />} />
                     <Route path="/tags" element={<Tags range={range} />} />
                     <Route path="/about" element={<About />} />
+                    <Route path="/tags/:tag" element={<TagDetail range={range} />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </main>
