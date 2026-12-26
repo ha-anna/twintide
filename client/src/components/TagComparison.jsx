@@ -65,7 +65,12 @@ export default function TagComparison({ tags }) {
                             />
                         </div>
                     </div>
-                    <Link to={`/tags/${encodeURIComponent(tag.tag)}`} className="tag-comparison__tag">{tag.tag}</Link>
+                    <Link
+                        to={`/tags/${encodeURIComponent(tag.tag)}`}
+                        className="tag-comparison__tag"
+                    >
+                        {tag.tag}
+                    </Link>
                     <div className="tag-comparison__side">
                         <div className="tag-comparison__track">
                             <div

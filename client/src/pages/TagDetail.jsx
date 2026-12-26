@@ -22,9 +22,11 @@ const BURST = starPoints(12, 58, 40);
 
 export default function TagDetail({ range }) {
     const { tag } = useParams();
-    const { data: statsData, error: statsError, stale: statsStale } = useApi(
-        statsRequest(range.start, range.end)
-    );
+    const {
+        data: statsData,
+        error: statsError,
+        stale: statsStale,
+    } = useApi(statsRequest(range.start, range.end));
     const { data: dailyData } = useApi(dailyRequest(range.start, range.end));
 
     const error = statsError;
@@ -35,7 +37,9 @@ export default function TagDetail({ range }) {
     if (!tagData) {
         return (
             <section className="tag-detail">
-                <Link to="/tags" className="tag-detail__back">← 태그 목록</Link>
+                <Link to="/tags" className="tag-detail__back">
+                    ← 태그 목록
+                </Link>
                 <p className="muted">태그 &ldquo;{tag}&rdquo;을(를) 찾을 수 없습니다.</p>
             </section>
         );
@@ -43,10 +47,11 @@ export default function TagDetail({ range }) {
 
     const kind = getKind(tagData);
     const dailyTag = dailyData?.tags?.find((t) => t.tag === tag);
-    const chartData = dailyTag?.daily?.map((d) => ({
-        ...d,
-        date: d.date.slice(5).replace('-', '/'),
-    })) ?? [];
+    const chartData =
+        dailyTag?.daily?.map((d) => ({
+            ...d,
+            date: d.date.slice(5).replace('-', '/'),
+        })) ?? [];
 
     const ranks = {};
     for (const source of Object.keys(SOURCES)) {
@@ -67,7 +72,9 @@ export default function TagDetail({ range }) {
             {error && <StatusMessage type="error" message={`${error} · ${STALE_NOTE}`} />}
             <div className={statsStale ? 'is-reloading' : ''}>
                 <section className="tag-detail">
-                    <Link to="/tags" className="tag-detail__back">← 태그 목록</Link>
+                    <Link to="/tags" className="tag-detail__back">
+                        ← 태그 목록
+                    </Link>
 
                     <div className="tag-detail__hero">
                         <div>
@@ -173,11 +180,7 @@ export default function TagDetail({ range }) {
                                 <ResponsiveContainer width="100%" height={260}>
                                     <LineChart data={chartData}>
                                         <CartesianGrid vertical={false} stroke="#e5e1da" />
-                                        <XAxis
-                                            dataKey="date"
-                                            axisLine={false}
-                                            tickLine={false}
-                                        />
+                                        <XAxis dataKey="date" axisLine={false} tickLine={false} />
                                         <YAxis
                                             axisLine={false}
                                             tickLine={false}
@@ -221,7 +224,9 @@ export default function TagDetail({ range }) {
                                     ) : (
                                         tagPosts[key].map((post, i) => (
                                             <div key={post.url} className="tag-detail__post">
-                                                <span className={`tag-detail__post-rank text-${key}`}>
+                                                <span
+                                                    className={`tag-detail__post-rank text-${key}`}
+                                                >
                                                     {String(i + 1).padStart(2, '0')}
                                                 </span>
                                                 <div className="tag-detail__post-info">
@@ -234,7 +239,8 @@ export default function TagDetail({ range }) {
                                                         {post.title}
                                                     </a>
                                                     <span className="tag-detail__post-meta">
-                                                        @{post.author} · {(post.tags ?? []).slice(0, 2).join(', ')}
+                                                        @{post.author} ·{' '}
+                                                        {(post.tags ?? []).slice(0, 2).join(', ')}
                                                     </span>
                                                 </div>
                                             </div>

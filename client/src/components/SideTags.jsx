@@ -29,13 +29,13 @@ export default function SideTags({ sideTags = {} }) {
                             <ul className="side-tags__chips">
                                 {list.map((t) => (
                                     <Link
-    to={`/tags/${encodeURIComponent(t.tag)}`}
-    className={`side-tags__chip side-tags__chip--${source}`}
-    key={t.tag}
->
-    {t.tag}
-    <span className="side-tags__share">{t.share}%</span>
-</Link>
+                                        to={`/tags/${encodeURIComponent(t.tag)}`}
+                                        className={`side-tags__chip side-tags__chip--${source}`}
+                                        key={t.tag}
+                                    >
+                                        {t.tag}
+                                        <span className="side-tags__share">{t.share}%</span>
+                                    </Link>
                                 ))}
                             </ul>
                         )}
