@@ -43,10 +43,11 @@
 
 .tag-detail__star {
     position: absolute;
-    left: 330px;
+    left: 530px;
     top: -10px;
     width: 72px;
     fill: var(--tomato);
+    z-index: -100;
 }
 
 .tag-detail__badge {
@@ -63,11 +64,13 @@
 }
 
 .tag-detail__badge--velog {
-    background: var(--cobalt-soft);
+    background: var(--cobalt);
+    color: rgb(255, 255, 255);
 }
 
 .tag-detail__badge--devto {
-    background: var(--bonbon-soft);
+    background: var(--bonbon);
+    color: var(--ink);
 }
 
 .tag-detail__desc {
