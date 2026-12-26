@@ -145,6 +145,7 @@ const TRANSLATIONS = {
     손코딩: 'codingtest',
     로컬llm: 'llm',
     회고: 'retrospective',
+    개발자: 'developer',
 };
 
 // 2. merge: english spelling variants → one name
@@ -196,7 +197,6 @@ export const REVIEWED_KOREAN = [
 
     // too vague or not a tech topic
     '스칼라',
-    '개발자',
     '프로젝트',
     '개발',
     '기획',
@@ -233,8 +233,8 @@ export function normalizeTags(tags) {
         .flatMap((tag) => tag.split(TAG_LIST_SPLITTER))
         .map(toKey)
         .filter(Boolean)
-        .map((key) => TAG_ALIASES[key] || key);
+        .map((key) => KOREAN_MERGES[key] || key)
+        .map((key) => TRANSLATIONS[key] || ENGLISH_VARIANTS[key] || key);
 
-    // a post tagged both "react" and "리액트" counts once
     return [...new Set(result)];
 }
