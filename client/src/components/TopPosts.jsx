@@ -9,7 +9,7 @@ export default function TopPosts({ topPosts = {} }) {
     return (
         <section className="split-grid">
             {Object.keys(SOURCES).map((source) => {
-                const posts = topPosts[source] ?? [];
+                const posts = (topPosts[source] ?? []).slice(0, 5);
 
                 return (
                     <div className="card top-posts" key={source}>
