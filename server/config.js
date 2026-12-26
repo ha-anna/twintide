@@ -31,7 +31,7 @@ export const IGNORED_TAGS = ['discuss', 'showdev', 'watercooler', 'devchallenge'
 export const IGNORED_TAG_PATTERN = /challenge$/;
 
 // overview sections
-export const TOP_POSTS_LIMIT = 4;
+export const TOP_POSTS_LIMIT = 50;
 export const SIDE_TAGS_LIMIT = 6;
 
 // same as MIN_TAG_POSTS in client/src/config.js

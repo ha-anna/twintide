@@ -208,48 +208,44 @@ export default function TagDetail({ range }) {
                         </div>
                     )}
 
-                    {Object.entries(SOURCES).some(([key]) => tagPosts[key].length > 0) && (
-                        <div className="tag-detail__posts-grid">
-                            {Object.entries(SOURCES).map(([key, source]) => (
-                                <div key={key} className="card tag-detail__posts-card">
-                                    <h2 className="tag-detail__section-title">
-                                        <span
-                                            className="tag-detail__source-dot"
-                                            style={{ background: source.color }}
-                                        />
-                                        {source.label}에서 {tag} 인기 글
-                                    </h2>
-                                    {tagPosts[key].length === 0 ? (
-                                        <p className="muted">해당 태그의 인기 글이 없습니다.</p>
-                                    ) : (
-                                        tagPosts[key].map((post, i) => (
-                                            <div key={post.url} className="tag-detail__post">
-                                                <span
-                                                    className={`tag-detail__post-rank text-${key}`}
+                    <div className="tag-detail__posts-grid">
+                        {Object.entries(SOURCES).map(([key, source]) => (
+                            <div key={key} className="card tag-detail__posts-card">
+                                <h2 className="tag-detail__section-title">
+                                    <span
+                                        className="tag-detail__source-dot"
+                                        style={{ background: source.color }}
+                                    />
+                                    {source.label}에서 {tag} 인기 글
+                                </h2>
+                                {tagPosts[key].length === 0 ? (
+                                    <p className="muted">해당 태그의 인기 글이 없습니다.</p>
+                                ) : (
+                                    tagPosts[key].map((post, i) => (
+                                        <div key={post.url} className="tag-detail__post">
+                                            <span className={`tag-detail__post-rank text-${key}`}>
+                                                {String(i + 1).padStart(2, '0')}
+                                            </span>
+                                            <div className="tag-detail__post-info">
+                                                <a
+                                                    href={post.url}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="tag-detail__post-title"
                                                 >
-                                                    {String(i + 1).padStart(2, '0')}
+                                                    {post.title}
+                                                </a>
+                                                <span className="tag-detail__post-meta">
+                                                    @{post.author} ·{' '}
+                                                    {(post.tags ?? []).slice(0, 2).join(', ')}
                                                 </span>
-                                                <div className="tag-detail__post-info">
-                                                    <a
-                                                        href={post.url}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="tag-detail__post-title"
-                                                    >
-                                                        {post.title}
-                                                    </a>
-                                                    <span className="tag-detail__post-meta">
-                                                        @{post.author} ·{' '}
-                                                        {(post.tags ?? []).slice(0, 2).join(', ')}
-                                                    </span>
-                                                </div>
                                             </div>
-                                        ))
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    )}
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        ))}
+                    </div>
                 </section>
             </div>
         </>
