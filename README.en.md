@@ -24,7 +24,7 @@ A web service that compares what Korean developers (velog) and international dev
 - **Community-specific tags**: Discover tags predominantly used by one community (e.g., 회고, 코딩테스트 / webdev, career).
 - **Popular posts**: View top trending posts from each platform with links to the original articles.
 - **Tag directory**: Search and filter all tags within the selected period by shared, velog-only, or dev.to-only tags.
-- **Tag detail**: Click any tag to view its share, rank, post count, daily trend chart at a glance.
+- **Tag detail**: Click any tag to view its share, rank, post count, daily trend chart, and popular posts at a glance.
 - **About the data**: Explanation of data collection and calculation methods.
 
 ## Data Collection
