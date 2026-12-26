@@ -23,8 +23,8 @@ export function parseRange(query) {
     const now = new Date();
 
     if (query.start && query.end) {
-        const start = new Date(query.start + 'T00:00:00');
-        const end = new Date(query.end + 'T23:59:59.999');
+        const start = new Date(query.start + 'T00:00:00Z');
+        const end = new Date(query.end + 'T23:59:59.999Z');
         if (isNaN(start) || isNaN(end) || end < start) return fallback(now);
         const gap = Math.round((end - start) / MS_PER_DAY);
         if (gap > MAX_RANGE_DAYS) return fallback(now);

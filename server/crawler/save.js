@@ -11,9 +11,19 @@ function describeTags(rawTags, tags) {
     return before === after ? after : `${before} -> ${after}`;
 }
 
-export async function savePosts(posts, source) {
+export async function savePosts(rawPosts, source) {
     const week = getWeek();
     let saved = 0;
+
+    const posts = rawPosts.filter((post) => {
+        try {
+            const url = new URL(post.url);
+            return url.protocol === 'https:';
+        } catch {
+            return false;
+        }
+    });
+
     logger.info(`${source}: saving ${posts.length} posts for ${week}`);
 
     for (const post of posts) {

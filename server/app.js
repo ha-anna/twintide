@@ -1,5 +1,6 @@
 import express from 'express';
 import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
 import { connectDB } from './db.js';
 import { REQUEST_LOG_FORMAT } from './config.js';
 import statsRouter from './routes/stats.js';
@@ -9,6 +10,7 @@ import dailyRouter from './routes/daily.js';
 const app = express();
 
 app.use(morgan(REQUEST_LOG_FORMAT));
+app.use('/api', rateLimit({ windowMs: 60_000, max: 60 }));
 
 app.use(async (req, res, next) => {
     try {
